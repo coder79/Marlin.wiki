@@ -29,3 +29,30 @@ Recv: echo:Z-Probe Offset (mm):
 Recv: echo:  M851 Z-3.30
 Recv: ok
 ```
+
+### Start Script
+```
+M280 P0 S160 ; BLTouch alarm release
+G4 P100 ; delay for BLTouch
+G28 ; home
+G29 ; auto bed leveling
+G90 ; switch to absolute coordinates
+G1 X100 Y10 F5000 ; center the head
+G1 Z0 F200 ; lower the head
+M140 S[bed0_temperature] ; set bed temperature
+M190 S[bed0_temperature] ; wait for bed temperature
+M104 S[extruder0_temperature] T0 ; set extruder temperature
+M109 S[extruder0_temperature] T0 ; wait for extruder temperature
+```
+
+### End Script
+```
+M104 S0 ; turn off extruder
+M140 S0 ; turn off bed
+G91 ; switch to relative coordinates
+G0 Z1 ; move the head up
+G90 ; switch to absolute coordinates
+G0 X10 Y190 ; move the head away
+M106 S0 ; disable fan
+M84 ; disable motors
+```
