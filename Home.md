@@ -32,27 +32,28 @@ Recv: ok
 
 ### Start Script
 ```
-M140 S[first_layer_bed_temperature] ; set bed temperature
+M140 S[bed1_temperature] ; set bed temperature
 M280 P0 S160 ; BLTouch alarm release
 G4 P100 ; delay for BLTouch
 G28 ; home
 G29 ; auto bed leveling
 G90 ; switch to absolute coordinates
 G1 X100 Y10 F5000 ; center the head
-G1 Z0 F200 ; lower the head
-M190 S[first_layer_bed_temperature] ; wait for bed temperature
-M104 S[first_layer_temperature] T0 ; set extruder temperature
-M109 S[first_layer_temperature] T0 ; wait for extruder temperature
+G1 Z0 F1000 ; lower the head
+M190 S[bed1_temperature] ; wait for bed temperature
+M104 S[extruder0_temperature] T0 ; set extruder temperature
+M109 S[extruder0_temperature] T0 ; wait for extruder temperature
 ```
 
 ### End Script
 ```
 M104 S0 ; turn off extruder
 M140 S0 ; turn off bed
-G91 ; switch to relative coordinates
-G0 Z1 ; move the head up
-G90 ; switch to absolute coordinates
-G0 X10 Y190 ; move the head away
-M106 S0 ; disable fan
+G91 ; use relative coordinates
+G1 Z0.6 F5000 ; lift nozzle by 0.6mm
+G90 ; use absolute coordinates
+G28 X0 ; home X axis
+G1 Y195 ; move Y axis to end position
 M84 ; disable motors
+M107 ; turn off fan
 ```
