@@ -10,7 +10,7 @@ Recv: echo:  M200 D0
 Recv: echo:Steps per unit:
 Recv: echo:  M92 X80.00 Y80.00 Z400.00 E120.50
 Recv: echo:Maximum feedrates (units/s):
-Recv: echo:  M203 X250.00 Y250.00 Z2.00 E17.00
+Recv: echo:  M203 X250.00 Y250.00 Z6.00 E17.00
 Recv: echo:Maximum Acceleration (units/s2):
 Recv: echo:  M201 X1000 Y1000 Z4 E750
 Recv: echo:Acceleration (units/s2): P<print_accel> R<retract_accel> T<travel_accel>
@@ -31,7 +31,7 @@ Recv: ok
 ```
 
 ### Start Script
-```
+```gcode
 M140 S[bed1_temperature] ; set bed temperature
 M280 P0 S160 ; BLTouch alarm release
 G4 P100 ; delay for BLTouch
@@ -39,14 +39,14 @@ G28 ; home
 G29 ; auto bed leveling
 G90 ; switch to absolute coordinates
 G1 X100 Y10 F5000 ; center the head
-G1 Z0 F1000 ; lower the head
+G1 Z0 ; lower the head
 M190 S[bed1_temperature] ; wait for bed temperature
 M104 S[extruder0_temperature] T0 ; set extruder temperature
 M109 S[extruder0_temperature] T0 ; wait for extruder temperature
 ```
 
 ### End Script
-```
+```gcode
 M104 S0 ; turn off extruder
 M140 S0 ; turn off bed
 G91 ; use relative coordinates
