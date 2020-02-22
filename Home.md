@@ -1,5 +1,5 @@
 ### EEPROM Settings
-```
+```gcode
 Send: M503
 Recv: echo:  G21    ; Units in mm
 Recv: echo:  M149 C ; Units in Celsius
