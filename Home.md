@@ -26,7 +26,7 @@ Recv: echo:PID settings:
 Recv: echo:  M301 P11.50 I0.50 D60.00
 Recv: echo:  M304 P250.00 I18.00 D950.00
 Recv: echo:Z-Probe Offset (mm):
-Recv: echo:  M851 Z-3.30
+Recv: echo:  M851 Z-2.90
 Recv: ok
 ```
 
